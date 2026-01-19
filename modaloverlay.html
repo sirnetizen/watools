@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Popup Overlay</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal {
+    background: #fff;
+    padding: 24px;
+    width: 320px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 12px 0;
+  }
+
+  button {
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="overlay" class="overlay">
+  <div class="modal" id="formScreen">
+    <h3>Enter value</h3>
+    <input type="text" id="field" placeholder="Type something">
+    <button onclick="submitForm()">Submit</button>
+  </div>
+
+  <div class="modal hidden" id="successScreen">
+    <h3>Success</h3>
+    <p>Action completed.</p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+  function submitForm() {
+    const value = document.getElementById('field').value.trim();
+    if (!value) return;
+
+    document.getElementById('formScreen').classList.add('hidden');
+    document.getElementById('successScreen').classList.remove('hidden');
+  }
+
+  function closePopup() {
+    document.getElementById('overlay').classList.add('hidden');
+  }
+</script>
+
+</body>
+</html>
